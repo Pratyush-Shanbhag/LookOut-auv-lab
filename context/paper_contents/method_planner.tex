@@ -1,0 +1,49 @@
+\subsection{Contingency Planner} \label{sec:planning}
+The goal of the motion planning module is to generate safe, comfortable and not overly conservative trajectories for the SDV to execute. We achieve this  through \textit{Model Predictive Control}, where a trajectory is planned considering a finite horizon, and is executed until a new trajectory is replanned upon availability of a new LiDAR sweep.  Most planning frameworks in the literature \cite{paden2016survey, gu2012road,ajanovic2018search,sadat2019jointly} take an optimization-based  approach where the trajectory that minimizes the expected  cost  is selected for execution:
+\cutequationup
+{\small
+\begin{align}
+    \label{eq:plt}
+    \tau^*_{0:T} = \argmin_{\tau_{0:T} \in \mathcal{T}_{0:T}(\textbf{x}_0)} \mathop{\mathbb{E}}_{p(Y)} c(\tau_{0:T}, Y),
+\end{align}
+}
+where 
+$\mathcal{T}_{0:T}(\textbf{x}_0)$  denotes the set of possible trajectories starting from SDV state $\textbf{x}_0$ up to the horizon $T$, and $c$ denotes the planner cost function. Note that the expectation is over the distribution of possible future realizations of all actors  $P(Y)$. However, the above formulation does not exploit the fact that only one of the predicted scenarios will happen in the future and is conversely optimizing for a single trajectory that is "good" in expectation. Note that if we  change the expectation in Eq.~\ref{eq:plt} to the \textit{max} operator, the planner will optimize for the worst-case scenario regardless of its likelihood. Consequently the planner will become over-conservative, e.g.,~it will apply a hard-break for a very low probability scenario where a vehicle crosses SDV lane, as shown in \cite{zhan2016non, tas2018decision}.
+
+In this paper, we take a different approach where instead of finding a single motion plan for multiple futures, we generate a single common immediate action, followed by a set of future trajectories, one for each  future realization of the scene, as shown in Fig.~\ref{fig:cartoon_contingent_plans}. 
+This \textit{contingency planning} paradigm finds an immediate action $\tau_{0:t}$ that is safe with respect to all the possible realizations in $Y$ and comfortably bridges into a set of contingent trajectories, where each is specifically planned for a single future realization. Such decision-postponing avoids over-conservative behaviors while staying safe until more information is obtained. Importantly, the described safe motion planning is only possible if the set of predicted future scenarios is diverse, and covers possible realizations, including low likelihood events.
+
+Specifically, we plan a short-term trajectory that is safe with respect to all possible futures and allows a proper contingent plan for each future realization:
+\cutequationup
+{\small
+\begin{align}
+    \label{eq:contingency}
+    \tau^*_{0:t} = \argmin_{\tau_{0:t} \in \mathcal{T}_{0:t}(\textbf{x}_0)}\bigg(\overbrace{\max_Y c(\tau_{0:t}, Y)}^{\text{action cost}} + \overbrace{\sum_{Y_i \in \mathbf{Y}} p(Y_i)g(\textbf{x}_t, Y_i)}^{\text{cost-to-go}}\bigg)
+\end{align}
+}
+where $g(\textbf{x}, Y) = \min_{\tau_{t:T} \in \mathcal{T}_{t:T}(\textbf{x})} c(\tau_{t:T}, Y)$ represents the minimum cost trajectory from time $t$ to $T$ starting from the state $\textbf{x}$ and assuming a single future realization $Y$. 
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{imgs/cartoon_contingent_plans.pdf}
+    \caption{\textbf{Contingency planning paradigm}. The cost-to-go of a short term ego-action is captured by the ability to react to the $K$ diverse predicted futures with the $K$ most suitable ego-trajectories.
+    }
+    \vspace{-10pt}
+    \label{fig:cartoon_contingent_plans}
+\end{figure}
+
+
+\input{tables/main_closed_loop.tex}
+
+\cutparagraphup
+\paragraph{Cost Function:}
+The planner cost function $c(\cdot) = \sum_i w_i s_i(\cdot)$ is a linear combination of various carefully crafted subcosts $s_i$ that encode different aspects of driving including safety, comfort, traffic-rules and the route. 
+Here, $w = \{w_i | \forall i \}$ is a set of learnable parameters. However, learning these parameters in the contingency planning paradigm (Eq.~\ref{eq:contingency}) is an open problem since we only have expert demonstrations for the future that occured at the time of the log. Thus, we leave this for future work, and leverage the weights learned through Eq.~\ref{eq:plt} by \cite{sadat2019jointly}.
+Regarding the subcosts, collision and safety-distance subcosts penalize SDV trajectories that overlap with the predicted trajectories of other actors or have high speed in close distance to them. Similarly, trajectories that violate a headway buffer to the lead vehicle are penalized. Other subcosts promote driving within the lane and road boundaries, and penalize trajectories that go above speed-limit or violate a red-traffic light. Finally, motion jerk, high forward acceleration, deceleration, and lateral acceleration of the trajectories are penalized to promote comfortable maneuvers. The details of all the subcosts can be found in the \supp. 
+
+\cutparagraphup
+\paragraph{Inference:}
+We take a sampling approach to solve the minimization in Eq.~\ref{eq:contingency}. Specifically, we generate a set of pairs $\{(\tau_{0:t}, \mathcal{T}_{t:T}(\tau_{t}))\}$, which include possible short-term trajectories $\tau_{0:t}$ and their possible subsequent set of trajectories $\mathcal{T}_{t:T}(\tau_{t}))$. It is important to consider a dense set of initial actions such that the final executed trajectory is smooth and comfortable. Similarly, a dense set of long-term trajectories enables the planner to find a proper contingent plan for the future and thus obtain a more accurate cost-to-go for the initial action.
+In order to manage the complexity of the search space above, we take the following sampling strategy: (i) first a set of (spatial) paths are generated, (ii) for each path, a set of initial velocity profiles are sampled, creating the set of short-term trajectories, (iii) conditioned on the end state of these initial trajectories, another set of velocity profiles are sampled for the rest of the planning horizon assuming the SDV follows the same path. In total, the sample set contains $\approx$ 240 actions and for each action there are $\approx$ 260 long-term trajectories.
+The above path and velocity generation are done in Frenet-frame of the desired lane center line, by sampling lateral and longitudinal profiles \cite{werling2010optimal, sadat2019jointly}. For more details see  the \supp.
+

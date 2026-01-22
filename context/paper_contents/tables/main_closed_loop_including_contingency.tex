@@ -1,0 +1,44 @@
+\newcolumntype{s}{>{\centering\arraybackslash}X}
+\begin{table*}[t]
+	\centering
+	\begin{threeparttable}
+        \begin{tabularx}{\textwidth}{
+                        l |
+                        l |
+                        s s s s s s s s%
+                        }
+		    \toprule
+              \textbf{Prediction} & \textbf{Planning} &
+              CR$(\%)$  &
+              $\frac{\text{Progress}}{collision}(m)$&
+              Progress$(m)$&
+              Jerk$(\frac{m}{s^3})$
+              & Lat.Acc.$(\frac{m}{s^2})$
+              & Acc$(\frac{m}{s^2})$
+              & Decel$(\frac{m}{s^2})$  \\
+            \midrule
+\multirow{2}{*}{CVAE-DPP} & PLT & 17.07 & 123.97 & 21.17 & 11.99 & \textbf{0.06} & 1.11 & 0.80 \\
+ & Contingency & 12.80 & 235.21 & 30.12 & 8.83 & 0.16 & 1.03 & 0.54 \\
+ \midrule
+\multirow{2}{*}{CVAE-DLow} & PLT & 14.63 & 377.07 & 55.18 & 5.22 & 0.15 & 0.84 & 0.54 \\
+ & Contingency & 9.76 & 628.67 & 61.33 & 4.44 & 0.36 & 0.79 & 0.36 \\
+ \midrule
+\multirow{2}{*}{MultiPath} & PLT & 12.20 & 394.37 & 48.09 & 12.92 & 0.13 & 1.24 & 0.80 \\
+ & Contingency & 10.37 & 548.72 & 56.88 & 7.62 & 0.33 & 1.08 & 0.57 \\
+ \midrule
+\multirow{2}{*}{ESP} & PLT & 11.59 & 464.44 & 53.81 & 6.52 & 0.15 & 0.89 & 0.57 \\
+ & Contingency & 10.98 & 549.89 & 60.35 & 5.20 & 0.35 & 0.82 & 0.53 \\
+ \midrule
+\multirow{2}{*}{ILVM} & PLT & 10.98 & 553.96 & 60.80 & 5.50 & 0.16 & 0.86 & 0.56 \\
+ & Contingency & 9.15 & 709.60 & \textbf{64.90} & \textbf{4.40} & 0.38 & \textbf{0.77} & \textbf{0.52} \\
+ \midrule
+\multirow{2}{*}{CVAE} & PLT & 8.54 & 655.22 & 55.93 & 7.22 & 0.15 & 0.96 & 0.62 \\
+ & Contingency & 9.76 & 630.50 & 61.51 & 5.07 & 0.36 & 0.82 & 0.53 \\
+\midrule
+\multicolumn{2}{l|}{LookOut} & \textbf{7.93} & \textbf{790.37} & 62.65 & 4.69 & 0.37 & 0.79 & 0.53 \\
+	  \bottomrule
+		\end{tabularx}
+    \end{threeparttable}
+    \caption{\textbf{Closed loop motion planning comparison against the baselines with Contingency Planner.} }
+	\label{table:main_closed_loop_including_contigency}
+\end{table*}

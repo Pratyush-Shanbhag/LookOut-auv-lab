@@ -1,0 +1,34 @@
+# Data configuration
+data_root: /home/pratyush/ISyE_Research/datasets/extracted/marine_philos
+annotations_path: data/annotations/launch_annotations.json
+sequence_id: "00"
+
+# BEV parameters
+bev_resolution: 0.5  # meters per pixel
+bev_size: [200, 200]  # [H, W]
+
+# Preprocessing
+lidar_height_threshold: -0.5  # Filter water surface (meters)
+radar_intensity_scale: 1.0
+
+# Dataset splits
+train_val_split: 0.8
+
+# Trajectory prediction
+prediction_horizon: 5.0  # seconds
+prediction_freq: 2.0  # Hz (waypoints per second)
+num_waypoints: 10  # prediction_horizon * prediction_freq
+
+# Data augmentation (for training)
+use_augmentation: true
+augmentation:
+  rotation:
+    max_angle: 5.0  # degrees
+    prob: 0.5
+  translation:
+    max_translation: 2.0  # meters
+    prob: 0.5
+  scaling:
+    scale_range: [0.9, 1.1]
+    prob: 0.5
+

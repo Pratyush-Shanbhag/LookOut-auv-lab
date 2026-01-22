@@ -1,0 +1,22 @@
+\subsection{Scenario Probability Estimation} \label{sec:scenario_scoring}
+
+The diverse set of $K$ future realizations $\mathbf{Y} = \{Y_1, ..., Y_K\}$ provides the coverage needed for safe motion planning. However, for  accurate risk assessment we need to estimate the probability distribution over each future realization in the set.
+To achieve this goal, we augment our model to also output a score for all future realizations $l = s_\psi(X, \mathbf{Y})$, where $s_\psi$ is a GNN that takes as input the actor features and all $K$ sample future scenarios. We can then easily recover a distribution over such scores by re-normalization. 
+Thus, the  probability of each sample is 
+\cutequationup
+{\small
+\begin{align}\label{eq:sample_probability_score}
+    p_\psi(Y_k \vert X) = \frac{\exp(l_k)}{\sum_{k'} \exp(l_{k'})}.
+\end{align}
+}
+Since we only have access to a single ground truth realization (i.e., the one that occur in the training log),  we train the scoring function $s_\psi$ to match the approximate categorical distribution over future scenarios $q(Y_k \vert X)$ under the $\text{KL}(p_\psi \Vert q)$ divergence. We define this approximate distribution as follows:
+\cutequationup
+{\small
+\begin{align}\label{eq:approx_probability_score}
+    q(Y_k \vert X) = \frac{\exp(- \alpha \ell_2(Y_k - Y_{GT}))}{\sum_{k'} \exp(- \alpha \ell_2(Y_k' - Y_{GT}))},
+\end{align}
+}
+where $\alpha=10$ is a temperature hyperparameter we chose empirically.
+
+
+

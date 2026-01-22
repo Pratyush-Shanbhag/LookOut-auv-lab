@@ -1,0 +1,8 @@
+Main results,Collision rate (%),Distance travelled per collision (m),Distance travelled per scenario (m),Jerk (m/s^3),Lat Acc (m/s^2),Acc (m/s^2),Mean Decel (m/s^2)
+MultiPath + PLT,,,,,,,
+CVAE + PLT,,,,,,,
+CVAE-DPP + PLT,,,,,,,
+CVAE-DLow + PLT,14.63,377.07,55.18,5.22,0.146,0.842,0.541
+ESP + PLT,,,,,,,
+ILVM + PLT,10.98,553.96,60.80,5.50,0.161,0.862,0.563
+Ours (not diverse bikes),7.93,790.37,62.65,4.69,0.371,0.786,0.534

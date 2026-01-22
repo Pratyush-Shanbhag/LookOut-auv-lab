@@ -1,0 +1,53 @@
+Self-driving vehicles (SDVs) have the potential to enhance considerably the safety of our roads as, unlike humans,  they can constantly scan the surrounding environment without getting distracted or being impaired while driving.
+Key to the success of a self-driving vehicle is its ability to perceive its surroundings and predict the future trajectory of the traffic participants, %
+particularly those that might affect its decision making. 
+These predictions are then exploited  by the motion planning module to plan a safe and comfortable maneuver towards the goal.
+
+\begin{figure}[t]
+    \centering
+    \vspace{-4pt}
+    \includegraphics[width=\columnwidth]{imgs/cont_planner_v4.pdf}
+    \caption{We illustrate the fact that the future is highly uncertain and multi-modal by showing 2 distinct futures at the scene-level.
+    In such scenario, \ourmodel{} plans a short-term executable action that leads to 2 different contingent plans to stay safe in both cases.
+    }
+    \vspace{-8pt}
+    \label{fig:motivating}
+\end{figure}
+
+Forecasting the behavior of traffic participants is very challenging as humans do not always follow the rules of the road and sometimes exhibit erratic behaviors. Furthermore, the scene might unroll in many possible ways in the future, depending heavily on the interactions between actors (e.g., at a merge, either actor A yields to actor B or vice versa).
+While most works  predict each actor's future independently \cite{djuric2018motion, cui2018multimodal, phan2019covernet,chai2019multipath,casas2019spatially}, recent approaches model actor interactions and can produce samples that explain the full scene in a consistent manner \cite{alahi2016social,2019arXiv190501296R,tang2019multiple, casas2020implicit}. 
+However, they require prohibitively large numbers of samples to cover the long-tails of the distribution. 
+This is problematic since these long tails are critical for safety, as failing to take them into account might result in an accident (e.g., an impaired driver running a red traffic light perpendicularly to the SDV's intended trajectory). 
+Thus, there is a need to develop prediction systems that can efficiently sample the diverse set of possible futures.
+Unfortunatelly, existing approaches \cite{yuan2019diverse,yuan2020dlow} are not sample efficient as they trivially encourage diversity in euclidean space, thus utilizing samples to cover irrelevant actors or actions that do not impact the SDV's behavior.
+
+Furthermore, existing motion planners cannot take advantage of  prediction systems that produce scene-consistent samples \cite{ziegler2014trajectory,fan2018auto, ajanovic2018search, sadat2019jointly}. Instead, they optimize the  expected cost by sampling the marginal distribution of each actor independently, thus ignoring the fact that some of these futures cannot happen at the same time (e.g., either the horizontal or vertical traffic can flow at a 4-way stop, but not both). These planners also assume that the SDV must commit to a single long-term trajectory, when in practice it can execute a short-term action and re-plan as newer sensor observations become available. 
+As a consequence, they result in suboptimal and overly conservative trajectories \cite{zhan2016non,tas2018decision}, e.g., the SDV braking prematurely to react to an unlikely future instead of maintaining its speed as long as it is able to stop safely and comfortably later.
+
+
+
+
+
+
+
+
+
+In this paper we propose  \ourmodel, a full end-to-end autonomy system that detects actors in the scene, predicts a diverse set of consistent futures with high sample efficiency, and plans an action that behaves defensively to potential hazards while not overreacting to
+low probability dangers far into the future.
+In particular, to address the sample inefficiency and limited mode coverage in motion forecasting we formulate this task as a \textit{diverse set prediction problem}, where each element in the set reflects one possible future at the scene level. 
+To enable this set to cover the future modes that matter for our decision making, we directly optimize the diversity of the downstream ego-vehicle motion plans. 
+Then, a scenario scoring module  estimates the probability of each future in the set, enabling our planner to account for unlikely but safety-critical scenarios without being overly conservative. 
+Finally, we propose a novel contingency planner that is able to leverage  multiple consistent futures by planning separate long-term responses for each of future, while sharing an initial short-term action that behaves non-conservatively with respect to the futures and avoids immediate collision. 
+Fig.~\ref{fig:motivating} shows an example of two diverse futures and the corresponding shared action and contingent plans.
+
+
+ 
+
+
+
+
+
+We demonstrate the effectiveness of our approach in large-scale open-loop and closed-loop experiments that comprise a wide variety of complex scenarios. Our extensive experiments show that  \ourmodel{}'s driving is significantly safer as well as less conservative than previous state-of-the-art approaches. Furthermore,  there exists a trade-off between diversity and reconstruction quality of the forecasts; our approach can produce much better reconstruction than other methods with similar diversity and higher diversity  with similar reconstruction capability. %
+
+
+  

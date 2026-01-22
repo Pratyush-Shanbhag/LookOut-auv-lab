@@ -1,0 +1,15 @@
+\cutsectionup
+\section{Diverse Prediction and Planning}
+
+\cutsectiondown
+In this section, we break down the  autonomy problem of mapping sensor data to an executable action into several modules which provide  interpretability of the SDV decision making. 
+Towards this goal, we first learn a joint perception and future prediction model that detects relevant objects  and estimates the joint distribution over all actors' future trajectories with an implicit latent variable model \cite{casas2020implicit} (Section~\ref{sec:ilvm}). Despite its sample inefficiency, such  generative model allows us to learn a very powerful and efficient trajectory decoder from latent samples.
+Next, we leverage this decoder to learn a diverse latent sampler that achieves high sample efficiency from the planner's perspective (Section~\ref{sec:diverse_sampler}).
+Then, we estimate the probability of each future realization in the set (Section~\ref{sec:scenario_scoring}).
+Finally, we design a novel contingency planner that plans a safe trajectory for each possible future without being overly cautious (Section~\ref{sec:planning}). %
+Fig.~\ref{fig:overview} depicts an overview of our approach. 
+
+\input{method_ilvm}
+\input{method_diverse_sampler}
+\input{method_scoring}
+\input{method_planner}

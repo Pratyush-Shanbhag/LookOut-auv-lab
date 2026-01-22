@@ -1,0 +1,36 @@
+\cutsubsectionup
+\subsection{Joint Perception and Motion Forecasting} \label{sec:ilvm}
+
+
+In order to extract features useful for both detection and motion forecasting, we employ a convolutional \textit{backbone network} inspired by \cite{yang2018pixor, casas2018intentnet}, which takes as input  a history of voxelized LiDAR sweeps and a raster HD map, both in bird's eye view (BEV)  centered around the SDV. 
+We then perform multi-class object detection with a shallow convolutional header to recognize the presence, BEV pose and dimensions of vehicles, pedestrians and bicyclists, and apply rotated RoI align \cite{ma2018arbitrary} to extract small feature crops from the scene context around each actor's location. Finally, an \textit{actor CNN} with max-pooling reduces the feature map of each actor $n$ into a feature vector, $x_n^{local}$. Since this local context lacks global information about the actor's pose with respect to the rest of the scene, we include the BEV centroid and rotation relative to the SDV $x_n^{global} = \{c_{x, n}, c_{y, n}, a_n\}$ as additional features, obtaining the final actor context $x_n = [x_n^{local}, x_n^{global}] \in \mathbb{R}^D$, where $[\cdot , \cdot]$ denotes channel-wise concatenation. We refer to the set of all the detected actors' contexts as $X = \{x_1, x_2, ..., x_N\}$.
+The details about the LiDAR and map parameterization as well as the backbone network, object detector header, and actor CNN are left for the \supp{} as they are not the focus of our work and are highly inspired by previous literature \cite{luo2018fast,casas2018intentnet,casas2019spatially}.
+
+ We parameterize the trajectory of each actor with a temporal series of the actor centroid in 2-dimensional Euclidean space, i.e., $y_n \in \mathbb{R}^{2T}$, where each trajectory is predicted in the actor's relative coordinate frame in Bird's Eye View (BEV) defined by its centroid and heading.
+Our latent variable model then characterizes the joint distribution over actors' trajectories as follows:
+\cutequationup
+{\small
+\begin{align}\label{eq:cvae_obj}
+p(Y \vert X) = \int_Z p(Y \vert X, Z) p(Z|X) dZ, 
+\end{align}%
+}
+where $Z = \{z_1, z_2, ..., z_N\}$ is a set of continuous latent variables that capture latent scene dynamics, and Y$ = \{y_1, y_2, ..., y_N\}$ is the future trajectories of all actors.
+We assume a fixed prior $p(Z|X) \approx p(Z) = \prod_{n=1}^{N} p(z_n)$, where $z_n \sim \mathcal{N}(0, I) \in \mathbb{R}^L$.
+Following \cite{casas2020implicit}, we adopt an implicit\footnote{``Implicit'' means $p(Y|X,Z)$ does not have analytical form.} decoder $Y = f_\theta(X, Z)$, where $f_\theta$ is a deterministic function parameterized by a spatially-aware Graph Neural Network (GNN) \cite{casas2019spatially}. 
+Since from observational data we only obtain $(X, Y)$ pairs, a posterior or encoder function $q_\phi$ is introduced to approximate the true posterior distribution $p(Z \vert X, Y)$ during training \cite{sohn2015learning}, also parameterized by a GNN. This encoder function helps this model learn a powerful decoder, since  given only $X$ there could be many feasible $Y$ due to the inherent  multi-modality and uncertainty of the future.
+
+The backbone network, detection header, actor CNN, encoder, and decoder are trained jointly for the tasks of object detection and motion forecasting.
+We use binary cross-entropy with hard negative mining per class for the presence of an actor, and Huber loss for the regression targets (i.e., pose and dimension) \cite{yang2018pixor}. See the  \supp{}  for more details. We use the CVAE framework \cite{sohn2015learning} for the latent variable model, which optimizes the evidence lower bound (ELBO) of the log-likelihood $\log p(Y \vert X)$. 
+Because the deterministic decoder leads to an implicit distribution over $Y$, we use Huber loss $\ell_{\delta}$ as the reconstruction loss \cite{casas2020implicit}, and reweight the KL term with $\beta$ as proposed by \cite{higgins2017beta}:
+\cutequationup
+{\small
+\begin{align}
+\mathcal{L}_{\text{forecast}} = & \frac{1}{NT} \sum_n^N \sum_t^T \ell_{\delta}(y_n^t - y_{n, GT}^t) \nonumber \\
+& + \beta \cdot \text{KL}\left(q_{\phi}\left(Z \vert X, Y = Y_{GT} \right) \Vert p \left(Z \right ) \right),
+\end{align}%
+}
+where the first term minimizes the reconstruction error between the trajectory samples $Y = \{y_n^t \vert \forall n, t\} = f_\theta(X, Z)$, $Z \sim q_{\phi}\left(Z \vert X, Y = Y_{GT} \right)$ and their corresponding ground-truth $Y_{GT}$, and the second term brings the privileged posterior $q_\phi(Z \vert X, Y = Y_{GT})$ and the prior $p(Z)$ closer. 
+
+So far we have learned a powerful model of the future from which we can generate scene consistent samples for all actors in the scene. In particular, inference in this model works as follows: First, we encode the sensor data into actor contexts $X$. Then, we sample $K$ times from the prior $\{Z_k \sim p(Z) | \forall k\}$, and decode the scene latent samples deterministically in parallel to obtain each of the $K$ futures $\{Y_k =  f_\theta(X, Z_k) | \forall k\}$. Despite the high expressivity of this model and its attractive parallel sampling, it has two major drawbacks: (i) \textit{sample inefficiency}, and (ii) \textit{no closed-form likelihood}. In the following, we address (i) by learning to sample jointly a diverse set of latent codes that map into a covering distribution over trajectories and, (ii) by learning a categorical distribution over the diverse futures in the set. 
+
+

@@ -1,0 +1,10 @@
+Here, we will describe the implementation details of our diverse sampler network.
+
+\paragraph{Network Architecture:}
+
+To train the diverse sampler network $\mathcal{M}_\eta$, we first train the scene-consistent joint perception and motion forecasting model described above, and freeze the detection backbone, actor feature extractors and decoder network. We replace the Encoder and Prior networks with our diverse sampler. This model consists of two SIMs, one for the $A$ vector, and another for the $B$ vector. These SIMs have identical architecture - they take as input the graph of actor feature vectors of length 512, and use hidden states of length 64. Each model jointly outputs $S=15$ samples of 64-dimensional vectors for each agent, and does this by outputting a $S * 64$ length vector for each agent. As described in section 3.2, these vectors parameterize the latent mapping that is used to sample $\mathbf{Z}$, a set of $S$ latent vectors. These are then decoded into $S$ scene predictions, which is done in parallel by batching the $S$ latent samples as input to the decoder.
+
+As mentioned in the description of the DLow baseline, we stray from the implementation described in \cite{yuan2020dlow} by predicting only the diagonals of the $A$ matrix instead of a full matrix, because the full matrix would not fit in memory given our high dimensionality. We have higher dimensionality because our scene latent vectors represent a sample of the joint distribution of all actors, as opposed to the marginal distribution of a single actor.
+
+\paragraph{Hyperparameters:}
+For learning, we weight the energies in our model as follows: $E_r$ has a coefficient of $0.02$, $E_p$ has a coefficient of $0.01$, $E_d$ has a coefficient of $10$, and $\sigma_d$ is equal to $10000$.

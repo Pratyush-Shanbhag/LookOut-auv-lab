@@ -1,0 +1,14 @@
+In this section, we cover implementation details about the submodules of our end-to-end driving model as well as training.
+
+\subsection{Joint Perception and Motion Forecasting Details}
+\input{supp/scene_consistent_pred}
+\subsection{Planning-Centric Diverse Sampler Details}
+\input{supp/diverse_sampler}
+\subsection{Scenario Probability Estimation Details}
+\input{supp/scenario_prob_est}
+\subsection{Contingency Planner Details}
+\input{supp/contingency_planner}
+
+
+\subsection{Optimization Details}
+When training the scene-consistent motion forecaster, we used the same optimization settings as in \cite{casas2020implicit}, where we use the Adam optimizer \cite{kingma2014adam} with a learning rate of 1.25e-5, with a cyclical annealing schedule for one of our coefficients. This training ran for 50,000 iterations of batch size 4 on 16 Nvidia RTX 5000 GPUs. When training the diverse sampler, we use the same learning rate, without cyclical annealing schedule, training this model for 40,000 iterations of batch size 1 (due to memory constraints) on 8 Nvidia RTX 5000 GPUs.

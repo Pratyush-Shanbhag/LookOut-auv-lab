@@ -1,0 +1,329 @@
+\begin{thebibliography}{10}\itemsep=-1pt
+
+\bibitem{ajanovic2018search}
+Zlatan Ajanovic, Bakir Lacevic, Barys Shyrokau, Michael Stolz, and Martin Horn.
+\newblock Search-based optimal motion planning for automated driving.
+\newblock In {\em 2018 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems (IROS)}, pages 4523--4530. IEEE, 2018.
+
+\bibitem{alahi2016social}
+Alexandre Alahi, Kratarth Goel, Vignesh Ramanathan, Alexandre Robicquet, Li
+  Fei-Fei, and Silvio Savarese.
+\newblock Social lstm: Human trajectory prediction in crowded spaces.
+\newblock In {\em Proceedings of the IEEE CVPR}, 2016.
+
+\bibitem{bojarski2016end}
+Mariusz Bojarski, Davide Del~Testa, Daniel Dworakowski, Bernhard Firner, Beat
+  Flepp, Prasoon Goyal, Lawrence~D Jackel, Mathew Monfort, Urs Muller, Jiakai
+  Zhang, et~al.
+\newblock End to end learning for self-driving cars.
+\newblock {\em arXiv preprint arXiv:1604.07316}, 2016.
+
+\bibitem{casas2019spatially}
+S. {Casas}, C. {Gulino}, R. {Liao}, and R. {Urtasun}.
+\newblock Spagnn: Spatially-aware graph neural networks for relational behavior
+  forecasting from sensor data.
+\newblock In {\em 2020 IEEE International Conference on Robotics and Automation
+  (ICRA)}, 2020.
+
+\bibitem{casas2020implicit}
+Sergio Casas, Cole Gulino, Simon Suo, Katie Luo, Renjie Liao, and Raquel
+  Urtasun.
+\newblock Implicit latent variable model for scene-consistent motion
+  forecasting.
+\newblock {\em ECCV 2020}, 2020.
+
+\bibitem{casas2018intentnet}
+Sergio Casas, Wenjie Luo, and Raquel Urtasun.
+\newblock Intentnet: Learning to predict intention from raw sensor data.
+\newblock In {\em Conference on Robot Learning}, 2018.
+
+\bibitem{chai2019multipath}
+Yuning Chai, Benjamin Sapp, Mayank Bansal, and Dragomir Anguelov.
+\newblock Multipath: Multiple probabilistic anchor trajectory hypotheses for
+  behavior prediction.
+\newblock {\em arXiv preprint arXiv:1910.05449}, 2019.
+
+\bibitem{codevilla2018end}
+Felipe Codevilla, Matthias M{\"u}ller, Antonio L{\'o}pez, Vladlen Koltun, and
+  Alexey Dosovitskiy.
+\newblock End-to-end driving via conditional imitation learning.
+\newblock In {\em 2018 IEEE International Conference on Robotics and Automation
+  (ICRA)}, pages 4693--4700. IEEE, 2018.
+
+\bibitem{cui2018multimodal}
+Henggang Cui, Vladan Radosavljevic, Fang-Chieh Chou, Tsung-Han Lin, Thi Nguyen,
+  Tzu-Kuo Huang, Jeff Schneider, and Nemanja Djuric.
+\newblock Multimodal trajectory predictions for autonomous driving using deep
+  convolutional networks.
+\newblock {\em arXiv preprint arXiv:1809.10732}, 2018.
+
+\bibitem{djuric2018motion}
+Nemanja Djuric, Vladan Radosavljevic, Henggang Cui, Thi Nguyen, Fang-Chieh
+  Chou, Tsung-Han Lin, and Jeff Schneider.
+\newblock Motion prediction of traffic actors for autonomous driving using deep
+  convolutional networks.
+\newblock {\em arXiv preprint arXiv:1808.05819}, 2018.
+
+\bibitem{engelcke2017vote3deep}
+Martin Engelcke, Dushyant Rao, Dominic~Zeng Wang, Chi~Hay Tong, and Ingmar
+  Posner.
+\newblock Vote3deep: Fast object detection in 3d point clouds using efficient
+  convolutional neural networks.
+\newblock In {\em 2017 ICRA}, 2017.
+
+\bibitem{fan2018auto}
+Haoyang Fan, Zhongpu Xia, Changchun Liu, Yaqin Chen, and Qi Kong.
+\newblock An auto-tuning framework for autonomous vehicles.
+\newblock {\em arXiv preprint arXiv:1808.04913}, 2018.
+
+\bibitem{gu2012road}
+Tianyu Gu and John~M Dolan.
+\newblock On-road motion planning for autonomous vehicles.
+\newblock In {\em International Conference on Intelligent Robotics and
+  Applications}, pages 588--597. Springer, 2012.
+
+\bibitem{hardy2013contingency}
+Jason Hardy and Mark Campbell.
+\newblock Contingency planning over probabilistic obstacle predictions for
+  autonomous road vehicles.
+\newblock {\em IEEE Transactions on Robotics}, 29(4):913--929, 2013.
+
+\bibitem{higgins2017beta}
+Irina Higgins, Loic Matthey, Arka Pal, Christopher Burgess, Xavier Glorot,
+  Matthew Botvinick, Shakir Mohamed, and Alexander Lerchner.
+\newblock beta-vae: Learning basic visual concepts with a constrained
+  variational framework.
+
+\bibitem{Hong_2019_CVPR}
+Joey Hong, Benjamin Sapp, and James Philbin.
+\newblock Rules of the road: Predicting driving behavior with a convolutional
+  model of semantic interactions.
+\newblock In {\em The IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, June 2019.
+
+\bibitem{huang2018improving}
+Jing Huang, Viswanath Sivakumar, Mher Mnatsakanyan, and Guan Pang.
+\newblock Improving rotated text detection with rotation region proposal
+  networks, 2018.
+
+\bibitem{huang2020diversitygan}
+Xin Huang, Stephen~G. McGill, Jonathan~A. DeCastro, Luke Fletcher, John~J.
+  Leonard, Brian~C. Williams, and Guy Rosman.
+\newblock Diversitygan: Diversity-aware vehicle motion prediction via latent
+  semantic sampling, 2020.
+
+\bibitem{jain2019discrete}
+Ajay Jain, Sergio Casas, Renjie Liao, Yuwen Xiong, Song Feng, Sean Segal, and
+  Raquel Urtasun.
+\newblock Discrete residual flow for probabilistic pedestrian behavior
+  prediction.
+\newblock {\em arXiv preprint arXiv:1910.08041}, 2019.
+
+\bibitem{kendall2019learning}
+Alex Kendall, Jeffrey Hawke, David Janz, Przemyslaw Mazur, Daniele Reda,
+  John-Mark Allen, Vinh-Dieu Lam, Alex Bewley, and Amar Shah.
+\newblock Learning to drive in a day.
+\newblock In {\em 2019 International Conference on Robotics and Automation
+  (ICRA)}, pages 8248--8254. IEEE, 2019.
+
+\bibitem{kingma2014adam}
+Diederik~P Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock {\em arXiv preprint arXiv:1412.6980}, 2014.
+
+\bibitem{kingma2013autoencoding}
+Diederik~P Kingma and Max Welling.
+\newblock Auto-encoding variational bayes.
+\newblock In {\em ICLR}, 2013.
+
+\bibitem{li20173d}
+Bo Li.
+\newblock 3d fully convolutional network for vehicle detection in point cloud.
+\newblock In {\em 2017 IEEE/RSJ IROS}, 2017.
+
+\bibitem{luo2018fast}
+Wenjie Luo, Bin Yang, and Raquel Urtasun.
+\newblock Fast and furious: Real time end-to-end 3d detection, tracking and
+  motion forecasting with a single convolutional net.
+\newblock In {\em Proceedings of the IEEE CVPR}, 2018.
+
+\bibitem{ma2018arbitrary}
+Jianqi Ma, Weiyuan Shao, Hao Ye, Li Wang, Hong Wang, Yingbin Zheng, and
+  Xiangyang Xue.
+\newblock Arbitrary-oriented scene text detection via rotation proposals.
+\newblock {\em IEEE Transactions on Multimedia}, 2018.
+
+\bibitem{manivasagam2020lidarsim}
+Sivabalan Manivasagam, Shenlong Wang, Kelvin Wong, Wenyuan Zeng, Mikita
+  Sazanovich, Shuhan Tan, Bin Yang, Wei-Chiu Ma, and Raquel Urtasun.
+\newblock Lidarsim: Realistic lidar simulation by leveraging the real world.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 11167--11176, 2020.
+
+\bibitem{muller2018driving}
+Matthias M{\"u}ller, Alexey Dosovitskiy, Bernard Ghanem, and Vladlen Koltun.
+\newblock Driving policy transfer via modularity and abstraction.
+\newblock {\em arXiv preprint arXiv:1804.09364}, 2018.
+
+\bibitem{paden2016survey}
+Brian Paden, Michal {\v{C}}{\'a}p, Sze~Zheng Yong, Dmitry Yershov, and Emilio
+  Frazzoli.
+\newblock A survey of motion planning and control techniques for self-driving
+  urban vehicles.
+\newblock {\em IEEE Transactions on intelligent vehicles}, 1(1):33--55, 2016.
+
+\bibitem{park2020diverse}
+Seong~Hyeon Park, Gyubok Lee, Manoj Bhat, Jimin Seo, Minseok Kang, Jonathan
+  Francis, Ashwin~R Jadhav, Paul~Pu Liang, and Louis-Philippe Morency.
+\newblock Diverse and admissible trajectory forecasting through multimodal
+  context understanding.
+\newblock {\em arXiv preprint arXiv:2003.03212}, 2020.
+
+\bibitem{phan2019covernet}
+Tung Phan-Minh, Elena~Corina Grigore, Freddy~A Boulton, Oscar Beijbom, and
+  Eric~M Wolff.
+\newblock Covernet: Multimodal behavior prediction using trajectory sets.
+\newblock {\em arXiv preprint arXiv:1911.10298}, 2019.
+
+\bibitem{pomerleau1989alvinn}
+Dean~A Pomerleau.
+\newblock Alvinn: An autonomous land vehicle in a neural network.
+\newblock Technical report, CARNEGIE-MELLON UNIV PITTSBURGH PA ARTIFICIAL
+  INTELLIGENCE AND PSYCHOLOGY~…, 1989.
+
+\bibitem{rhinehart2018r2p2}
+Nicholas Rhinehart, Kris~M Kitani, and Paul Vernaza.
+\newblock R2p2: A reparameterized pushforward policy for diverse, precise
+  generative path forecasting.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 772--788, 2018.
+
+\bibitem{2019arXiv190501296R}
+Nicholas {Rhinehart}, Rowan {McAllister}, Kris {Kitani}, and Sergey {Levine}.
+\newblock {PRECOG: PREdiction Conditioned On Goals in Visual Multi-Agent
+  Settings}.
+\newblock {\em arXiv e-prints}, page arXiv:1905.01296, May 2019.
+
+\bibitem{ross2011reduction}
+St{\'e}phane Ross, Geoffrey Gordon, and Drew Bagnell.
+\newblock A reduction of imitation learning and structured prediction to
+  no-regret online learning.
+\newblock In {\em Proceedings of the fourteenth international conference on
+  artificial intelligence and statistics}, pages 627--635, 2011.
+
+\bibitem{sadat2020perceive}
+Abbas Sadat, Sergio Casas, Mengye Ren, Xinyu Wu, Pranaab Dhawan, and Raquel
+  Urtasun.
+\newblock Perceive, predict, and plan: Safe motion planning through
+  interpretable semantic representations.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, 2020.
+
+\bibitem{sadat2019jointly}
+Abbas Sadat, Mengye Ren, Andrei Pokrovsky, Yen-Chen Lin, Ersin Yumer, and
+  Raquel Urtasun.
+\newblock Jointly learnable behavior and trajectory planning for self-driving
+  vehicles.
+\newblock {\em IROS 2019}, 2019.
+
+\bibitem{sohn2015learning}
+Kihyuk Sohn, Honglak Lee, and Xinchen Yan.
+\newblock Learning structured output representation using deep conditional
+  generative models.
+\newblock In {\em Advances in neural information processing systems}, pages
+  3483--3491, 2015.
+
+\bibitem{tang2019multiple}
+Charlie Tang and Russ~R Salakhutdinov.
+\newblock Multiple futures prediction.
+\newblock In {\em Advances in Neural Information Processing Systems}, pages
+  15398--15408, 2019.
+
+\bibitem{tas2018decision}
+{\"O}mer~Sahin Tas, Felix Hauser, and Christoph Stiller.
+\newblock Decision-time postponing motion planning for combinatorial uncertain
+  maneuvering.
+\newblock In {\em 2018 21st International Conference on Intelligent
+  Transportation Systems (ITSC)}, pages 2419--2425. IEEE, 2018.
+
+\bibitem{Treiber_2000}
+Martin Treiber, Ansgar Hennecke, and Dirk Helbing.
+\newblock Congested traffic states in empirical observations and microscopic
+  simulations.
+\newblock {\em Physical Review E}, 62(2):1805–1824, Aug 2000.
+
+\bibitem{werling2010optimal}
+Moritz Werling, Julius Ziegler, S{\"o}ren Kammel, and Sebastian Thrun.
+\newblock Optimal trajectory generation for dynamic street scenarios in a
+  frenet frame.
+\newblock In {\em 2010 IEEE International Conference on Robotics and
+  Automation}, pages 987--993. IEEE, 2010.
+
+\bibitem{wu2018group}
+Yuxin Wu and Kaiming He.
+\newblock Group normalization.
+\newblock In {\em Proceedings of the ECCV (ECCV)}, 2018.
+
+\bibitem{yang2018hdnet}
+Bin Yang, Ming Liang, and Raquel Urtasun.
+\newblock Hdnet: Exploiting hd maps for 3d object detection.
+\newblock In {\em Conference on Robot Learning}, pages 146--155, 2018.
+
+\bibitem{yang2018pixor}
+Bin Yang, Wenjie Luo, and Raquel Urtasun.
+\newblock Pixor: Real-time 3d object detection from point clouds.
+\newblock In {\em Proceedings of the IEEE CVPR}, 2018.
+
+\bibitem{yoon2008probabilistic}
+Sung~Wook Yoon, Alan Fern, Robert Givan, and Subbarao Kambhampati.
+\newblock Probabilistic planning via determinization in hindsight.
+\newblock In {\em AAAI}, pages 1010--1016, 2008.
+
+\bibitem{yuan2019diverse}
+Ye Yuan and Kris Kitani.
+\newblock Diverse trajectory forecasting with determinantal point processes.
+\newblock {\em arXiv preprint arXiv:1907.04967}, 2019.
+
+\bibitem{yuan2020dlow}
+Ye Yuan and Kris Kitani.
+\newblock Dlow: Diversifying latent flows for diverse human motion prediction.
+\newblock {\em arXiv preprint arXiv:2003.08386}, 2020.
+
+\bibitem{zeng2019end}
+Wenyuan Zeng, Wenjie Luo, Simon Suo, Abbas Sadat, Bin Yang, Sergio Casas, and
+  Raquel Urtasun.
+\newblock End-to-end interpretable neural motion planner.
+\newblock In {\em Proceedings of the IEEE CVPR}, 2019.
+
+\bibitem{zeng2020dsdnet}
+Wenyuan Zeng, Shenlong Wang, Renjie Liao, Yun Chen, Bin Yang, and Raquel
+  Urtasun.
+\newblock Dsdnet: Deep structured self-driving network.
+\newblock In {\em ECCV}, 2020.
+
+\bibitem{zhan2016non}
+Wei Zhan, Changliu Liu, Ching-Yao Chan, and Masayoshi Tomizuka.
+\newblock A non-conservatively defensive strategy for urban autonomous driving.
+\newblock In {\em 2016 IEEE 19th International Conference on Intelligent
+  Transportation Systems (ITSC)}, pages 459--464. IEEE, 2016.
+
+\bibitem{zhao2020tnt}
+Hang Zhao, Jiyang Gao, Tian Lan, Chen Sun, Benjamin Sapp, Balakrishnan
+  Varadarajan, Yue Shen, Yi Shen, Yuning Chai, Cordelia Schmid, et~al.
+\newblock Tnt: Target-driven trajectory prediction.
+\newblock {\em arXiv preprint arXiv:2008.08294}, 2020.
+
+\bibitem{zhou2018voxelnet}
+Yin Zhou and Oncel Tuzel.
+\newblock Voxelnet: End-to-end learning for point cloud based {3D} object
+  detection.
+\newblock In {\em CVPR}, 2018.
+
+\bibitem{ziegler2014trajectory}
+Julius Ziegler, Philipp Bender, Thao Dang, and Christoph Stiller.
+\newblock Trajectory planning for bertha—a local, continuous method.
+\newblock In {\em 2014 IEEE intelligent vehicles symposium proceedings}, pages
+  450--457. IEEE, 2014.
+
+\end{thebibliography}

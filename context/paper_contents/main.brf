@@ -1,0 +1,98 @@
+\backcite {djuric2018motion, cui2018multimodal, phan2019covernet,chai2019multipath,casas2019spatially}{{1}{1}{figure.1}}
+\backcite {alahi2016social,2019arXiv190501296R,tang2019multiple, casas2020implicit}{{1}{1}{figure.1}}
+\backcite {yuan2019diverse,yuan2020dlow}{{1}{1}{figure.1}}
+\backcite {ziegler2014trajectory,fan2018auto, ajanovic2018search, sadat2019jointly}{{1}{1}{figure.1}}
+\backcite {zhan2016non,tas2018decision}{{1}{1}{figure.1}}
+\backcite {pomerleau1989alvinn,bojarski2016end,codevilla2018end,kendall2019learning,muller2018driving}{{2}{2}{section.2}}
+\backcite {luo2018fast, casas2018intentnet, zeng2019end, sadat2020perceive, zeng2020dsdnet}{{2}{2}{section.2}}
+\backcite {li20173d,engelcke2017vote3deep,yang2018pixor,zhou2018voxelnet,yang2018hdnet}{{2}{2}{section.2}}
+\backcite {rhinehart2018r2p2, djuric2018motion, casas2019spatially, chai2019multipath, jain2019discrete, phan2019covernet, zhao2020tnt}{{2}{2}{section*.1}}
+\backcite {djuric2018motion,casas2019spatially, chai2019multipath}{{2}{2}{section*.1}}
+\backcite {jain2019discrete,zhao2020tnt,phan2019covernet,zeng2020dsdnet}{{2}{2}{section*.1}}
+\backcite {rhinehart2018r2p2, Hong_2019_CVPR}{{2}{2}{section*.1}}
+\backcite {2019arXiv190501296R,tang2019multiple,casas2020implicit}{{2}{2}{section*.1}}
+\backcite {2019arXiv190501296R,tang2019multiple}{{2}{2}{section*.1}}
+\backcite {casas2020implicit}{{2}{2}{section*.1}}
+\backcite {yuan2019diverse, yuan2020dlow}{{2}{2}{section*.1}}
+\backcite {sohn2015learning}{{2}{2}{section*.1}}
+\backcite {yuan2019diverse}{{2}{2}{section*.1}}
+\backcite {yuan2020dlow}{{2}{2}{section*.1}}
+\backcite {huang2020diversitygan}{{2}{2}{section*.1}}
+\backcite {park2020diverse}{{2}{2}{section*.1}}
+\backcite {paden2016survey}{{2}{2}{section*.2}}
+\backcite {ziegler2014trajectory}{{2}{2}{section*.2}}
+\backcite {sadat2019jointly, sadat2020perceive}{{2}{2}{section*.2}}
+\backcite {ajanovic2018search}{{2}{2}{section*.2}}
+\backcite {yoon2008probabilistic, hardy2013contingency, zhan2016non, tas2018decision}{{3}{2}{section*.2}}
+\backcite {hardy2013contingency}{{3}{2}{section*.2}}
+\backcite {zhan2016non, tas2018decision}{{3}{2}{section*.2}}
+\backcite {casas2020implicit}{{3}{3}{section.3}}
+\backcite {yang2018pixor, casas2018intentnet}{{3}{3.1}{subsection.3.1}}
+\backcite {ma2018arbitrary}{{3}{3.1}{subsection.3.1}}
+\backcite {luo2018fast,casas2018intentnet,casas2019spatially}{{3}{3.1}{subsection.3.1}}
+\backcite {casas2020implicit}{{3}{3.1}{equation.3.1}}
+\backcite {casas2019spatially}{{3}{3.1}{equation.3.1}}
+\backcite {sohn2015learning}{{3}{3.1}{equation.3.1}}
+\backcite {yang2018pixor}{{4}{3.1}{equation.3.1}}
+\backcite {sohn2015learning}{{4}{3.1}{equation.3.1}}
+\backcite {casas2020implicit}{{4}{3.1}{equation.3.1}}
+\backcite {higgins2017beta}{{4}{3.1}{equation.3.1}}
+\backcite {yuan2020dlow}{{4}{3.2}{figure.3}}
+\backcite {kingma2013autoencoding}{{4}{3.2}{figure.3}}
+\backcite {paden2016survey, gu2012road,ajanovic2018search,sadat2019jointly}{{5}{3.4}{subsection.3.4}}
+\backcite {zhan2016non, tas2018decision}{{5}{3.4}{equation.3.12}}
+\backcite {sadat2019jointly}{{6}{3.4}{section*.6}}
+\backcite {werling2010optimal, sadat2019jointly}{{6}{3.4}{section*.7}}
+\backcite {yang2018pixor}{{6}{4.1}{section*.8}}
+\backcite {manivasagam2020lidarsim}{{6}{4.1}{section*.9}}
+\backcite {Treiber_2000}{{6}{4.1}{section*.9}}
+\backcite {yuan2019diverse}{{7}{3.4}{figure.4}}
+\backcite {yuan2020dlow}{{7}{3.4}{figure.4}}
+\backcite {chai2019multipath}{{7}{3.4}{figure.4}}
+\backcite {sohn2015learning}{{7}{3.4}{figure.4}}
+\backcite {2019arXiv190501296R}{{7}{3.4}{figure.4}}
+\backcite {casas2020implicit}{{7}{3.4}{figure.4}}
+\backcite {sadat2019jointly}{{7}{1}{table.1}}
+\backcite {casas2019spatially, casas2020implicit}{{7}{4.1}{section*.10}}
+\backcite {chai2019multipath}{{7}{4.1}{section*.10}}
+\backcite {sohn2015learning}{{7}{4.1}{section*.10}}
+\backcite {yuan2019diverse}{{7}{4.1}{section*.10}}
+\backcite {yuan2020dlow}{{7}{4.1}{section*.10}}
+\backcite {casas2020implicit}{{7}{4.1}{section*.10}}
+\backcite {2019arXiv190501296R}{{7}{4.1}{section*.10}}
+\backcite {casas2020implicit}{{7}{4.1}{section*.10}}
+\backcite {sadat2019jointly}{{7}{4.1}{section*.10}}
+\backcite {ross2011reduction}{{7}{4.1}{section*.11}}
+\backcite {casas2020implicit}{{7}{4.1}{section*.12}}
+\backcite {yuan2019diverse,yuan2020dlow}{{7}{4.1}{section*.12}}
+\backcite {casas2018intentnet}{{11}{A.1}{section*.20}}
+\backcite {casas2018intentnet}{{11}{A.1}{section*.20}}
+\backcite {casas2020implicit}{{11}{A.1}{section*.21}}
+\backcite {yang2018pixor}{{11}{A.1}{section*.21}}
+\backcite {yang2018pixor}{{11}{A.1}{section*.21}}
+\backcite {wu2018group}{{11}{A.1}{section*.21}}
+\backcite {yang2018pixor}{{11}{A.1}{section*.22}}
+\backcite {huang2018improving}{{11}{A.1}{section*.23}}
+\backcite {casas2020implicit}{{11}{A.1}{section*.24}}
+\backcite {casas2019spatially}{{11}{A.1}{section*.24}}
+\backcite {yuan2020dlow}{{12}{A.2}{section*.25}}
+\backcite {werling2010optimal}{{12}{A.4.1}{subsubsection.A.4.1}}
+\backcite {sadat2019jointly}{{12}{A.4.1}{subsubsection.A.4.1}}
+\backcite {sadat2019jointly}{{12}{A.4.1}{subsubsection.A.4.1}}
+\backcite {casas2020implicit}{{13}{A.5}{subsection.A.5}}
+\backcite {kingma2014adam}{{13}{A.5}{subsection.A.5}}
+\backcite {casas2019spatially,casas2020implicit}{{13}{B.1}{subsection.B.1}}
+\backcite {casas2020implicit}{{13}{B.2}{subsection.B.2}}
+\backcite {yuan2019diverse,yuan2020dlow}{{13}{B.2}{equation.B.15}}
+\backcite {chai2019multipath}{{13}{B.3}{subsection.B.3}}
+\backcite {sohn2015learning}{{13}{B.3}{subsection.B.3}}
+\backcite {yuan2019diverse}{{13}{B.3}{subsection.B.3}}
+\backcite {yuan2020dlow}{{13}{B.3}{subsection.B.3}}
+\backcite {rhinehart2018r2p2}{{13}{B.3}{subsection.B.3}}
+\backcite {casas2020implicit}{{13}{B.3}{subsection.B.3}}
+\backcite {casas2020implicit}{{13}{B.3}{subsection.B.3}}
+\backcite {yuan2019diverse}{{14}{B.3}{subsection.B.3}}
+\backcite {yuan2019diverse}{{14}{B.3}{subsection.B.3}}
+\backcite {yuan2020dlow}{{14}{B.3}{subsection.B.3}}
+\backcite {casas2020implicit}{{14}{B.3}{subsection.B.3}}
+\backcite {casas2020implicit}{{14}{B.3}{subsection.B.3}}

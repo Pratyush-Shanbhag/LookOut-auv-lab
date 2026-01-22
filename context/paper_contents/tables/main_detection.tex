@@ -1,0 +1,21 @@
+
+\begin{table*}[t]
+    \vspace{-5pt}
+    \centering
+    \begin{tabularx}{\textwidth}{l | ss | ss | ss}
+        \toprule
+        Model &\multicolumn{2}{c|}{mAP (\%) Vehicles} &\multicolumn{2}{c|}{mAP (\%) Pedestrians} &\multicolumn{2}{c}{mAP (\%) Bicyclists} \\
+        &IoU 0.5 &IoU 0.7 &IoU 0.1 &IoU 0.3 &IoU 0.1 &IoU 0.3 \\
+        \toprule
+        MultiPath &93.95 &82.77 &78.47 &75.48 &62.72 &56.19 \\
+        ESP &95.10 &84.95 &80.97 &77.57 &70.21 &63.29 \\
+        CVAE &95.76 &87.98 &\textbf{81.48} &\textbf{78.67} &74.31 &68.76 \\
+        \midrule
+        \ourmodel{} &\textbf{95.80} &\textbf{87.99} &80.66 &78.32 &\textbf{75.18} &\textbf{69.48} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{\textbf{Multi-class detection results} in \ourdataset{}.}
+    \vspace{-5pt}
+    \label{table:main_detection_table}
+    \vspace{-5pt}
+\end{table*}

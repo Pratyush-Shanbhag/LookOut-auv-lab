@@ -1,0 +1,25 @@
+\input{figs/qualitative_supp.tex}
+
+\paragraph{Contingency planner visualizations:} Fig~\ref{fig:qualitative_contingency} contains visualizations for interactive situations that showcase why we need contingency planning.
+
+In Scenario 1, the SDV must decide to go before or after the left turning vehicle at the intersection, which plans to merge into the SDV lane. Since the intersection is crowded and we do not know the exact moment the other vehicle is going to go through, our predictions are diverse in terms of the other actor's speed, planning corresponding safe plans for the distinct futures while keeping a comfortable velocity.
+
+Scenarios 2 and 6 showcase scenarios where the vehicle at the other side of the junction is planning to perform an unprotected left-turn, and the model are not sure whether it will yield to the SDV or not. The SDV plans a cautious immediate action that will allow it to decide to either go or brake when the action from the other actor is more clear.
+
+Scenario 3 shows that when we are following an actor in the right-most lane, we plan slower trajectories in case we need to brake if the actor decides to turn right, and thus slow down.
+
+In Scenario 4, the SDV is taking an unprotected left turn in high moving traffic and considers multiple speed profiles to account for the multiple futures of the incoming traffic.
+
+Finally, Scenario 5 showcases a narrow passage due to parked vehicles, where another actor might either aggressively nudge the parked cars or gently progress. The SDV does not immediately hard-brake because it can plan a safe immediate action that is comfortable and allows it to postpone the decision to whenever more evidence is available or it becomes unsafe to progress.
+
+
+
+\paragraph{Motion forecasting Sample Diversity and Quality:}
+
+From Scenario 1 in Fig~\ref{fig:qualitative_1}, we can see that \ourmodel{} shows a diverse range of modalities, and most strongly predicts the forwards acceleration of the SDV (located in the center of the image, next to the curb).
+
+From Scenario 2 in Fig~\ref{fig:qualitative_1}, we see that the left turning vehicle in the center and right turning vehicle about it has a wide range of expected turn modalities. MultiPath demonstrates a wide spread of expected behaviours - however, many in the top left enter the curb, and the left turn on the agent driving from the right is not represented. ESP does the best job in fitting the SDV trajectory, at the cost of diversity.
+
+From Scenario 1 in Fig~\ref{fig:qualitative_2}, we can see \ourmodel{} and MultiPath predict multiple modalities at both intersections, whereas ESP and ILVM trajectories fit one mode predominantly at each intersection.
+
+From Scenario 2 in Fig~\ref{fig:qualitative_2}, we mainly see that MultiPath struggles here in making realistic predictions, with many entering the curb. On the other hand, \ourmodel{} demonstrates diversity mostly in speed and the trajectory of the bus, which is in the path of the SDV and thus is important to model diversely.

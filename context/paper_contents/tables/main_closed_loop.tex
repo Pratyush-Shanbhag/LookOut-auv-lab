@@ -1,0 +1,34 @@
+\begin{table*}[t]
+  \vspace{-20pt}
+  \small
+	\centering
+	\begin{threeparttable}
+        \begin{tabularx}{\textwidth}{
+                        l |  %
+                        s s s s s s s s%
+                        }
+        \toprule
+                Model &
+                CR$(\%)$  &
+                $\frac{\text{Progress}}{collision}(m)$& 
+                Progress$(m)$& 
+                Jerk$(\frac{m}{s^3})$  
+                & Lat.Acc.$(\frac{m}{s^2})$ 
+                & Acc$(\frac{m}{s^2})$ 
+                & Decel$(\frac{m}{s^2})$  \\
+            \midrule
+CVAE-DPP\cite{yuan2019diverse}  & 17.07 & 123.97 & 21.17 & 11.99 & \textbf{0.06} & 1.11 & 0.80 \\
+CVAE-DLow\cite{yuan2020dlow}  & 14.63 & 377.07 & 55.18 & 5.22 & 0.15 & 0.84 & 0.54 \\
+MultiPath\cite{chai2019multipath}   & 12.20 & 394.37 & 48.09 & 12.92 & 0.13 & 1.24 & 0.80 \\
+CVAE\cite{sohn2015learning}  & 8.54 & 655.22 & 55.93 & 7.22 & 0.15 & 0.96 & 0.62 \\
+ESP\cite{2019arXiv190501296R}  & 11.59 & 464.44 & 53.81 & 6.52 & 0.15 & 0.89 & 0.57 \\
+ILVM\cite{casas2020implicit}  & 10.98 & 553.96 & 60.80 & 5.50 & 0.16 & 0.86 & 0.56 \\
+\midrule
+\ourmodel & \textbf{7.93} & \textbf{790.37} & \textbf{62.65} & \textbf{4.69} & 0.37 & \textbf{0.79} & \textbf{0.53} \\
+	  \bottomrule
+		\end{tabularx}
+    \end{threeparttable}
+    \caption{\textbf{End-to-end driving results in closed-loop simulation}. All motion forecasting baselines use the PLT planner \cite{sadat2019jointly} (Eq.~\ref{eq:plt}) as they don't propose a motion planner. Please see our \supp{} for results when they are paired with our planner (Eq.~\ref{eq:contingency}).}
+    \vspace{-5pt}
+	\label{table:main_closed_loop}
+\end{table*}

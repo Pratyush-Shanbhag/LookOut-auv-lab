@@ -1,0 +1,4 @@
+The scenario probability estimation network is parameterized as another SIM with a hidden dimension of 128. 
+This SIM takes as input the $S$ predicted scenarios $\mathbf{Y}$.
+To do so, the $n$-th node state in the graph is initialized to the $S$ trajectories of actor $n$, $\mathbf{Y}_n \in \mathbb{R}^{2TS}$. After 1 round of message passing in the SIM, we take all the updated node states and average pool them over the node (or actor) dimension, thus obtaining a single feature vector of the hidden dimension (128).
+Then, a MLP maps these features into the $S$ scores, one for each future.

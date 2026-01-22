@@ -1,0 +1,17 @@
+
+\cutparagraphup
+\paragraph{End-to-end driving metrics (closed-loop):}
+We measure the \textit{collision rate (CR)} to reflect the driving safety. This is the percentage of simulations in which there is at least 1 collision between the SDV and another actor.
+We also evaluate the \textit{progress} made by the SDV on its desired route throughout the simulation horizon, measured in meters from the starting location, as well as the progress per collision, giving an idea of the ratio between non-conservativeness and safety.
+Finally, we measure the mean jerk and acceleration applied as a metric of the driving comfort.
+As the autonomy unrolls its own actions for long time periods, potentially diverging from the path the expert-driver executed, these metrics capture the quality of the end-to-end system, including its robustness to distributional shift \cite{ross2011reduction}.
+
+\cutparagraphup
+\paragraph{Sub-system level metrics (open-loop):}
+In the open-loop evaluations, our model is evaluated on real data from the logs in the \ourdataset{} dataset (i.e., the scenes visited by the expert driver), as opposed to closed-loop evaluations where we unroll our own plans.
+To evaluate the object detection quality we measure the standard \textit{mean-average precision (mAP)}, but defer the results to the supplementary because all the models share the same perception backbone architecture, and it is not the focus of this paper.
+To measure the reconstruction capability and the diversity of the scene-level motion forecasts, we use $K=15$ scene samples, meaning that there are 15 distinct future scenarios predicted, each with 1 trajectory per actor.
+The \textit{minimum scene average displacement error (minSADE)} measures how well we recall the ground-truth trajectory, while the \textit{mean scene average displacement error (meanSADE)} measures the precision of the predicted distribution as proposed in \cite{casas2020implicit}.
+To evaluate how the diversity of these predictions impact the subsequent contingent plans, we measure the pairwise plan average self-distance (\textit{meanPlanASD}), i.e., the average distance between the contingent plans for 2 distinct futures.
+Additionally, 
+we also compute the scene average self-distance (\textit{meanSASD}), which computes the average pairwise distance among scene samples as a way to measure general diversity as proposed by \cite{yuan2019diverse,yuan2020dlow}.

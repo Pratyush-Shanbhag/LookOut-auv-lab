@@ -1,0 +1,80 @@
+\begin{figure*}[t]
+    
+    \begin{tabular}{c@{\hspace{.5em}}c}
+        \textbf{Scenario 1} &
+        \textbf{Scenario 2} \\
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/1.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/2.png}} \\
+        \vspace{1cm} \\
+        \textbf{Scenario 3} &
+        \textbf{Scenario 4} \\
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/4.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/3.png}} \\
+        \vspace{1cm} \\
+        \textbf{Scenario 5} &
+        \textbf{Scenario 6} \\
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/5.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/contingency/6.png}} \\
+
+    \end{tabular}
+    \caption{\textbf{Contingency planner qualitative results} in closed-loop simulation. The green bounding box is the SDV. The immediate action (1s) is shown in black starting from the rear axle of the SDV. The contingent trajectories planned for each possible future scenario are shown in distinct colors.}
+    \label{fig:qualitative_contingency}
+    
+\end{figure*}
+
+\begin{figure*}[t]
+    
+    \begin{tabular}{@{}c@{\hspace{.1em}}c@{\hspace{.5em}}c}
+        \textbf{} &
+        \textbf{Scenario 1} &
+        \textbf{Scenario 2} \\
+
+        \rotatebox[origin=c]{90}{\textbf{\ourmodel{}}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/lookout_8a67.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/lookout_932b.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{MultiPath}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/multipath_8a67.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/multipath_932b.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{ESP}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/esp_8a67.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/esp_932b.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{ILVM}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/ilvm_8a67.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/ilvm_932b.png}} \\
+
+    \end{tabular}
+    \caption{
+    \textbf{Motion forecasting visualizations}.
+    We blend 15 future scenarios with transparency (we assume equal probability for visualization purposes). Time is encoded in the rainbow color map ranging from red (0s) to pink (5s). 
+    This can be seen as a sample-based characterization of the per-actor marginal distributions.}
+    \label{fig:qualitative_1}
+    
+\end{figure*}
+
+\begin{figure*}[t]
+    
+    \begin{tabular}{@{}c@{\hspace{.1em}}c@{\hspace{.5em}}c}
+        \textbf{} &
+        \textbf{Scenario 1} &
+        \textbf{Scenario 2} \\
+
+        \rotatebox[origin=c]{90}{\textbf{\ourmodel{}}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/lookout_5652.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/lookout_3956.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{MultiPath}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/multipath_5652.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/multipath_3956.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{ESP}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/esp_5652.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/esp_3956.png}} \\
+        \rotatebox[origin=c]{90}{\textbf{ILVM}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/ilvm_5652.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={1cm .33cm 1cm .33cm},clip, width=0.45\textwidth]{imgs/qualitative_supp/ilvm_3956.png}} \\
+
+    \end{tabular}
+    \caption{
+        \textbf{More motion forecasting visualizations}
+    }
+    \label{fig:qualitative_2}
+    
+\end{figure*}

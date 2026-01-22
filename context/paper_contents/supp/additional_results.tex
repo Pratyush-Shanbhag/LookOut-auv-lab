@@ -1,0 +1,26 @@
+\input{supp/evaluation}
+
+\section{Additional Evaluation Results}
+
+
+\input{tables/main_closed_loop_including_contingency.tex}
+\paragraph{Closed-loop experiments with baselines with Contingency Planner:}
+We see in Table~\ref{table:main_closed_loop_including_contigency} that the contingency planner increases the progress and decreases the acceleration and deceleration of the motion planning for all baselines. Additionally, it increases the lateral acceleration for all baselines, possibly in order to make more active maneuvers to nudge around obstacles. We see that the \ourmodel{} still maintains the best safety and progress per collision even when the baselines are paired with our contingency planner, and has similar values in other metrics to the other most competitive baseline, ILVM + Contingency Planner. This results demonstrates the necessicity of using both scene-consistent diverse predictions, and the contingency planner.
+
+
+\input{tables/main_prediction.tex}
+\paragraph{Multi-class motion forecasting comparison in \ourdataset{}:}
+We can see in Table~\ref{table:main_prediction_vehicle} that \ourmodel{}'s prediction module most accurately models the ground truth future trajectories for vehicles, with the lowest minimum and mean scene average displacement error. This is important because vehicles make up the vast majority of actors on the road. Compared to the baseline with the next lowest error, ILVM, we have much greater prediction diversity (61\% greater meanSASD).
+
+We can see that for pedestrians and bicyclists, our model maintains a competitive accuracy/diversity tradeoff. We leave the problem of improving accuracy while maintaining the diversity for pedestrians and bicyclists while not regressing in vehicles for future work.
+
+\input{tables/main_detection.tex}
+\paragraph{Detection comparison in \ourdataset{}:} We see in Table~\ref{table:main_detection_table} that our detector's mAP on vehicles is 0.958 and is the highest among competitors for vehicles and bicyclists, and is comparable to the best performing baseline on pedestrians.
+The detection performance amongst most models is similar since they all share the perception backbone network, as explained in Section 2.3. The difference stems from the differences in prediction loss in the joint perception and prediction training (stage 1 in \ourmodel{}).
+
+\input{figs/diversity_plots_contingency}
+\paragraph{Planning vs. diversity tradeoffs when using contingency planner:}
+
+We see in Fig~\ref{fig:diversity_plots_contingency} that \ourmodel{} offers the safest plans in closed-loop experiments, even when we pair the baselines with the contingency planner. We achieve a strong tradeoff between safety and meanPlanASD, with a 3\% absolute improvement in safe-rate (or equivalently, 24\% lower rate of collisions) than the only baseline that has greater planning diversity, MultiPath. This shows that our model is generating diverse predictions that are relevant to the SDV and accurately anticipate possible safety-critical scenarios the SDV should prepare for.
+
+In addition, we see that our SDV demonstrates a competitive tradeoff between progress and planning diversity in Fig~\ref{fig:diversity_plots_contingency}. Qualitatively, we see our motion planning not make as much progress compared to the ILVM baseline, in order to slow down in situations of uncertainty to avoid collisions. On the other hand, having too many unrealistic, varied trajectories and a lack of realistic trajectories can result in a low rate of progress (such as in MultiPath) because the SDV struggles to avoid all the predicted trajectories of other actors.

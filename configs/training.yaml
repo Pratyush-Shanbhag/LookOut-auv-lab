@@ -1,0 +1,74 @@
+# Training configuration
+
+detection:
+  epochs: 40
+  batch_size: 16
+  learning_rate: 1e-3
+  optimizer: adam
+  weight_decay: 1e-4
+  scheduler: null  # or "cosine", "step"
+  scheduler_params: {}
+  
+  # Early stopping
+  early_stopping:
+    patience: 10
+    min_delta: 1e-4
+  
+  # Validation
+  val_freq: 5  # Validate every N epochs
+  save_best: true
+
+cvae:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 1e-4
+  optimizer: adam
+  weight_decay: 1e-5
+  
+  # Freeze detection backbone
+  freeze_backbone: true
+  
+  scheduler: null
+  scheduler_params: {}
+  
+  # Early stopping
+  early_stopping:
+    patience: 15
+    min_delta: 1e-5
+  
+  val_freq: 5
+  save_best: true
+
+diverse:
+  epochs: 40
+  batch_size: 16  # Smaller due to K forward passes
+  learning_rate: 5e-5
+  optimizer: adam
+  weight_decay: 1e-5
+  
+  # Freeze decoder from CVAE
+  freeze_decoder: true
+  
+  scheduler: null
+  scheduler_params: {}
+  
+  # Early stopping
+  early_stopping:
+    patience: 10
+    min_delta: 1e-5
+  
+  val_freq: 5
+  save_best: true
+
+# General training settings
+device: "cuda"  # or "cpu"
+num_workers: 4
+pin_memory: true
+mixed_precision: false  # FP16 training
+gradient_clip: null  # or value like 1.0
+
+# Logging
+log_dir: "logs"
+save_dir: "checkpoints"
+log_freq: 10  # Log every N iterations
+

@@ -1,0 +1,90 @@
+\cutsubsectionup
+\subsection{Planning-Centric Diverse Sampler} \label{sec:diverse_sampler}
+\begin{figure}[t]
+    \vspace{-10pt}
+    \centering
+    \includegraphics[width=\columnwidth]{imgs/sampling_contrast.pdf}
+    \caption{
+		Obtaining $K$ latent samples from an implicit latent variable model (ILVM) implies sampling $K$ times independently from the prior. In contrast, our diverse sampler exploits a GNN mapping to predict $K$ latent samples from a single noise (in parallel).
+	}
+    \vspace{-8pt}
+    \label{fig:sampling_contrast}
+\end{figure}
+The goal here is to remediate the sample inefficiency of the scene-level generative model presented in Section \ref{sec:ilvm} while exploiting its expressivity. To do so, we learn a \textit{diverse sampling function} $\mathcal{M}: X \mapsto \mathbf{Z}$ that maps the actor contexts $X$ coming from sensor data around each actor into a compact set of scene latent samples $\mathbf{Z} = \{Z_1, ..., Z_K\}$ whose decoded trajectories $\mathbf{Y}$ achieve good coverage. This sampler will then replace the Monte Carlo sampling from the prior distribution $p(Z)$ during inference, as illustrated in Fig.~\ref{fig:sampling_contrast}.
+
+Since we want to leverage the decoder trained in Sec.~\ref{sec:ilvm}, which was trained to decode samples from a Gaussian approximate posterior, we would like the distribution over the set of latents induced by the diverse sampler to also be a Gaussian in order to reduce the distributional shift \cite{yuan2020dlow}. 
+Thus, we assume $p(\mathbf{Z} \vert X) = \prod_{k=1}^{K} p(Z_k \vert X)$ where $p(Z_k \vert X) = \mathcal{N}(\mu_k, \Sigma_k)$, $\mu_k \in \mathbb{R}^{NL}$, and $\Sigma_k \in \mathbb{R}^{NL \times NL}$. 
+To sample a set of latents $\mathbf{Z}$ that are distinct enough from each other such that they will be decoded into a set of diverse futures, we use the reparameterization trick \cite{kingma2013autoencoding} to map a shared noise $\varepsilon \sim \mathcal{N}(0, I) \in \mathbb{R}^{NL}$ across $K$ latent mappings $\{\mathcal{M}_{\eta_k} | k \in 1 \dots K\}$:
+\cutequationup
+{\small
+\begin{align}\label{eq:diverse_sampler_params}
+Z_k = \mathcal{M}_{\eta_k}(X, \varepsilon) = b_{\eta_k} (X) + A_{\eta_k}(X) \varepsilon,
+\end{align}
+}
+where $\eta = \{\eta_k | \forall k \}$ is the set of learnable parameters, $\mu_k = b_{\eta_k} (X)$, and $\Sigma_k = A_{\eta_k}(X) A_{\eta_k}(X)^T$.
+
+
+To handle the fact that the input $X \in \mathbb{R}^{ND}$  can vary in size (i.e.  the number of actors $N$ varies from scene to scene), we parameterize $\mathcal{M}$ with a pair of GNNs: one to generate the means and another to generate the covariances. Both GNNs assume a fully connected graph where each node is anchored to an actor, and initialize the node states as $\{x_n\}$. Then, we perform message passing to aggregate information over the whole scene at each node. Finally, each node in the first GNN predicts $a_n \in \mathbb{R}^{KL}$ via an MLP. Then, we can easily extract $A_{\eta_k}(X) = \text{diag}([a_1^{kL:(k+1)L}, \dots, a_N^{kL:(k+1)L} ])$. Similarly, each node in the second GNN predicts $b_n \in \mathbb{R}^{KL}$ via another MLP, and $b_{\eta_k}(X) = [b_1^{kL:(k+1)L}, \dots, b_N^{kL:(k+1)L} ]$.
+
+The diverse latent codes $\mathbf{Z}$ can then be deterministically decoded via $Y_k = f_\theta(X, Z_k)$ with the decoder learned in Section~\ref{sec:ilvm}.
+Through  sampling and decoding, we obtain a set of $K$ future trajectory realizations of all actors in the scene $\mathbf{Y} = \{Y_1, ..., Y_K\}$. This process   is parallel since it is performed by leveraging a pair of GNNs that perform all $K$ latent mapping in a single round of message passing $\mathbf{Z} \sim \mathcal{M}(X, \varepsilon; \eta)$. Then, we can batch the $K$ latent samples to decode them in parallel $\mathbf{Y} = f_\theta(\mathbf{Z}, X)$.
+
+The objective of this diverse sampler is to be able to generate a set of futures $\mathbf{Y}$ that are diverse while recovering well the ground-truth observations $Y_{\text{gt}}$, which we can express through an energy $E(\mathbf{Y}, Y_{\text{gt}})$.
+Moreover, to encourage minimal distribution shift to the inputs of the pretrained decoder $f_\theta$, we also minimize the KL divergence between all the diverse latent distributions $p(Z = Z_k \vert X)$ and the prior distribution $p(Z)$. In practice, this term makes the learning much more stable. To find the right balance between these two objectives, we add a hyperparameter $\beta$. Overall, the minimization can be formulated as:
+\cutequationup
+{\small
+\begin{align}\label{eq:diverse_sampler_obj}
+\min_\eta \quad E(\mathbf{Y}, Y_{\text{gt}}) + \beta \sum^{K}_{k=1} \text{KL} \left( p(Z_k \vert X) \Vert p(Z) \right),
+\end{align}
+}
+where $\mathbf{Y} = \{Y_1, ..., Y_K\}$, $Y_k = f_{\theta}(X, Z_k)$, $Z_k = \mathcal{M}_{\eta_k}(X, \varepsilon)$ and the minimization is with respect to learnable parameters of the pair of GNNs $\eta$.
+Note that the decoder is fixed, \ie{} $\theta$ is not optimized. 
+This is key to maintain a high realism of the decoded trajectories, since the diversity objective can be otherwise cheated (e.g., by making other actors ``appear" right in front of the SDV).
+
+
+Our energy function is composed of a few terms that promote the diversity while preserving data reconstruction: %
+{\small
+\begin{align}
+E(\mathbf{Y}, Y_{\text{gt}}) = E_r(\mathbf{Y}, Y_{\text{gt}}) + E_p(\mathbf{Y}) + E_d(\mathbf{Y}).
+\end{align}
+}
+We now define the energy terms in more details.
+\cutparagraphup
+\paragraph{Reconstruction Energy:} This term encourages that what happened in reality at the time the log was recorded to be captured by at least one sample:
+\cutequationup
+{\small
+\begin{align}
+	E_r(\mathbf{Y}) = \min_k \quad \ell_2(Y_k - Y_\text{gt}).
+\end{align}
+}
+\vspace{-15pt}
+\cutparagraphup
+\paragraph{Planning Diversity Energy:}
+We want to  increase prediction diversity in order to anticipate distinct future scenarios that require different SDV plans (e.g., a vehicle cuts in front of the SDV vs. keeps driving on its original lane). Thus, we  promote diverse samples that matter for the downstream task of motion planning by maximizing the following reward function:
+\cutequationup
+{\small
+\begin{align}
+R(\mathbf{Y}) = \frac{1}{K} \sum^K_{i=1} \sum^K_{j \neq i} \ell_2(\tau_i - \tau_j),
+\end{align}
+}
+where $\tau_i = \tau(Y_i)$ refers to the SDV trajectory planned for predicted scene sample $Y_i$ by our contingency motion planner outlined in Section~\ref{sec:planning}. Since the optimal planned trajectory for each scene $\tau_i$ is not differentiable with respect to $Y_i$, we leverage the REINFORCE gradient estimator to express the energy $E_p$ as a function of the log-likelihood under the diverse sampler
+\cutequationup
+{\small
+\begin{align}
+E_p(\mathbf{Y}) &= - \mathbb{E}_{\mathbf{Y}} [R(\mathbf{Y})] \approx	- \log p(\mathbf{Z} \vert X) R(\mathbf{Y}) \\
+&=\frac{1}{K (K-1)} \sum^K_{i = 1} \sum^K_{j\neq i} - \log p(Z_i, Z_j) \ell_2(\tau_i - \tau_j) \notag,
+\end{align}
+}
+where $\log p(Z_i, Z_j) = \log p(Z_j) + \log p(Z_i)$. The approximation comes from a Monte Carlo estimation of the marginalization over $\mathbf{Z}$.
+
+\cutparagraphup
+\paragraph{General Diversity Energy:}
+Since the signal from the planning-based diversity can be sparse for scenes that do not have any actors interacting with the SDV, we additionally encourage diversity in the behaviors of all actors: %
+\cutequationup
+{\small
+\begin{align}
+E_d(\mathbf{Y}) = \frac{1}{K(K-1)} \sum^K_{i=1} \sum^K_{j \neq i} \text{exp}(-\frac{\ell_2(Y_i - Y_j)}{\sigma_d}).
+\end{align}
+}
+With our proposed diverse sampler, each $\mathbf{Y}$ induced by a different noise $\varepsilon$ efficiently covers well the distribution over futures. Thus, during inference we can simply take the set induced by the mode $\varepsilon=0$ to eliminate all randomness.
+We note that determinism is important in self-driving  for safety, verification, and reproducibility.

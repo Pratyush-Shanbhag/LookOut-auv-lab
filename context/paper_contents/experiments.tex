@@ -1,0 +1,77 @@
+In this section we describe our experimental setup, followed by the results and discussions.
+
+
+\cutsubsectionup
+\subsection{Experimental Setup}
+\cutparagraphup
+\paragraph{Dataset:} \ourdataset{} \cite{yang2018pixor} is composed of over one million frames of LiDAR, HD maps with very accurate object tracks. It was collected with careful expert drivers in several North American cities. All models are trained to predict 5-second trajectories, given 1 second of LiDAR history. We evaluate motion forecasting in the test set of this dataset.
+
+\cutparagraphup
+\paragraph{Closed-loop simulator:} We use a simulated LiDAR environment \cite{manivasagam2020lidarsim} for closed-loop experiments where we evaluate the quality of our end-to-end
+driving model, recreated from real static environments and actors. These scenarios are curated from real driving logs to be particularly challenging, and they do not overlap with those in \ourdataset{} in order to evaluate generalization. When replaying the scenario, the actors switch to reactive actors \cite{Treiber_2000} if the scenario diverges from the original one due to SDV actions. The simulation is unrolled for $\sim$18 seconds at intervals of 100 milliseconds, which is the same time it takes to acquire a new LiDAR sweep in the data collection vehicle.
+We note that all training happens on real offline data, but it transfers well to the simulated environment due to its high realism. 
+
+\input{figs/diversity_plots.tex}
+
+\input{tables/ablation_closed_loop.tex}
+\begin{figure*}[t]
+    \centering
+    \begin{tabular}{c@{\hspace{.32em}}c@{\hspace{.64em}}c}
+        \textbf{Scenario 1} &
+        \textbf{Scenario 2} &
+        \textbf{Scenario 3} \\
+        \raisebox{-0.5\height}{\includegraphics[trim={.5cm .33cm .5cm .33cm},clip, width=0.32\textwidth]{imgs/qualitative_supp/contingency/1_zoomed.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={.5cm .33cm .5cm .33cm},clip, width=0.32\textwidth]{imgs/qualitative_supp/contingency/5_zoomed.png}} &
+        \raisebox{-0.5\height}{\includegraphics[trim={.5cm .33cm .5cm .33cm},clip, width=0.32\textwidth]{imgs/qualitative_supp/contingency/6_zoomed.png}} \\
+    \end{tabular}
+    \caption{
+		\textbf{Diverse multi-future predictions and plans} in closed-loop, zoomed in.
+        Object detections and motion forecasts are blue for vehicles and pink for pedestrians.
+        The green bounding box is the SDV, its immediate action (1s) is shown in black (starting from its rear axle), and its contingent trajectories planned for each possible future scenario are shown in distinct colors.
+        LiDAR points are not visualized.
+        }
+    \vspace{-10pt}
+    \label{fig:qualitative}
+\end{figure*}
+
+\cutparagraphup
+\paragraph{Baselines:} For motion forecasting, we use state-of-the-art baselines in multi-modal and diverse prediction, all of them trained end-to-end with the same backbone network and object detector architectures for a fair comparison, following the experimental setup in \cite{casas2019spatially, casas2020implicit}.
+\textit{MultiPath} \cite{chai2019multipath}, \textit{CVAE} \cite{sohn2015learning},  \textit{CVAE-DPP} \cite{yuan2019diverse} and \textit{CVAE-DLow} \cite{yuan2020dlow} model the distribution over each actor's future trajectories independently. Thus, to construct a scene sample for these baselines we sample a random trajectory for each actor, following \cite{casas2020implicit}.
+For approaches that model the joint distribution over all actors' future trajectories, we benchmark  against  \textit{ESP} \cite{2019arXiv190501296R} and \textit{ILVM} \cite{casas2020implicit}. 
+To compare \ourmodel{} to the baselines in the motion planning task, we use the state-of-the-art PLT planner \cite{sadat2019jointly} (Eq.~\ref{eq:plt}) for those motion forecasting models that did not propose a planner.
+
+\input{metrics}
+
+\cutsubsectionup
+\subsection{Comparison against state-of-the-art}
+
+\cutparagraphup
+\paragraph{Planning benchmark:} The closed-loop experiment results for motion planning are shown in Table~\ref{table:main_closed_loop}. \ourmodel{} outperforms the baselines in almost all metrics. In particular, we see a 21\% increase in progress per collision to the next best baseline for this metric, CVAE + PLT. This is a combination of having 8\% fewer collisions in addition to 12\% greater progress, showing our model is able to avoid dangerous scenarios on the road without slowing down (i.e., it provides additional safety while being less conservative).
+For completeness, the results of the baselines paired with our contingency planner are available in the supplementary.
+
+\cutparagraphup
+\paragraph{Diversity tradeoffs:} The open-loop experiment results are shown in Fig.~\ref{fig:diversity_plots}. \ourmodel{} achieves the safest plans, makes the most progress, and achieves the best prediction reconstruction while being among the most diverse methods.
+In the baselines, we see how more diversity often makes the plans more unsafe, diminishes the progress throughout the route, and regresses the reconstruction quality of the motion forecasts. In contrast, our method escapes this ``diversity curse".
+Importantly, the predictions given to our contingency planner are very accurate and diverse at the same time. This allows our model to make cautious, safe plans without the shortcomings of too much irrelevant or excessively variant predictions.
+Here, the baselines use the PLT planner, but we include the same plots with the contingency planner in the \supp.
+
+\cutsubsectionup
+\subsection{Ablation Study}
+Table~\ref{table:ablation_closed_loop} shows the impact of our main contributions.
+
+\cutparagraphup
+\paragraph{Diverse sampler vs. Monte Carlo sampling:} $M_1$ samples independently from the the prior $p(Z)$. We can see that when using \ourmodel{}'s diverse sampler we achieve almost the same comfort and progress, while being able to anticipate and avoid significantly more collisions.
+
+\cutparagraphup
+\paragraph{Planning diversity energy:}
+$M_2$ shows that the planning diversity energy is critical for increasing the driving safety (28\% lower collision rate). We also observe an improvement in jerk and a regression in lateral acceleration. We hypothesize that this energy term favors early and preventive lateral displacements instead of late hard brakes from the planner. Further investigation is left for future work.
+
+\cutparagraphup
+\paragraph{Scenario scoring vs. uniform probabilities:} $M_3$ removes the scenario scoring, assigning each diverse scenario an equal probability as input to the planner. We can see that scenario scoring improves safety and progress, showing us that it prevents the SDV from unnecessary premature braking to avoid low-probability risks.
+
+\cutparagraphup
+\paragraph{Contingency planner vs. PLT:} The ablation $M_4$ demonstrates the importance of the contingency planner as it improves almost every metric when compared to the PLT planner, notably reducing collisions by 38\%.
+
+\cutsubsectionup
+\subsection{Qualitative results} 
+Figure \ref{fig:qualitative} shows three challenging scenarios the SDV encountered while driving in closed-loop simulation. We can see in each scenario that the SDV plans multiple contingent trajectories that each respond safely to one of the predicted futures. Thus, the SDV can take a non-conservative immediate action and still find a safe future trajectory if any of the on-coming or turning cars block its path.

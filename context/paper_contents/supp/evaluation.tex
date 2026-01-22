@@ -1,0 +1,59 @@
+\subsection{Operating point for evaluation}
+We evaluate motion forecasting on true positive detections. To find a fair operating point of the object detectors for all models in the motion forecasting task, we follow \cite{casas2019spatially,casas2020implicit} and find the detection threshold corresponding to a common recall point. In particular, we evaluate motion forecasting at $90\%$ recall for vehicles, $60\%$ for bicyclists and $70\%$ for pedestrians.
+
+For the downstream task evaluation of motion planning, we find the maximum F1 score point in the Precision-Recall curve for each baseline, and operate the detector at that point to minimize false positive and false negatives.
+
+\cutsubsectionup
+\subsection{Formal sub-system level metrics definitions}
+
+The metrics used at the sub-system level in our open-loop evaluation are defined below.
+The \textit{minimum scene average displacement error (minSADE)} measures how well we recall the ground-truth trajectory by measuring the distance between the ground-truth scene and the closest predicted scene.
+The \textit{mean scene average displacement error (meanSADE)} measures the precision of the predicted distribution at the scene-level as proposed in \cite{casas2020implicit} by measuring how different the predicted scenes are on average with the ground-truth.
+
+
+\cutequationup
+{\small
+\begin{align}
+    \text{minSADE} &= \min_{s \in 1...S} \frac{1}{NT} \sum^N_{n=1} \sum^T_{t=1} || y^t_{n, GT} - y^t_{n, s}||_2,\\
+    \text{meanSADE} &=  \frac{1}{NTS} \sum^S_{s=1}\sum^N_{n=1} \sum^T_{t=1} || y^t_{n, GT} - y^t_{n, s}||_2,
+    \end{align}
+}
+where $N$ is the number of actors, $T$ is the number of timesteps, $S$ is the number of scene samples for a given scenario, $y_{n, s}$ is the predicted trajectory for actor $n$ in the scene sample $s$, $y_{n, GT}$ is the ground truth trajectory for actor $n$.
+
+We focused on measuring motion forecasting diversity that impacts the safety of the SDV, by evaluating how the diversity of these predictions impact the subsequent contingent plans. To do this, we measure the pairwise plan average self-distance (\textit{meanPlanASD}), i.e., the average distance between the contingent plans for 2 distinct futures.
+Additionally, we also compute the scene average self-distance (\textit{meanSASD}), which computes the average pairwise distance among scene samples, and the minimum scene self-distance (\textit{minSASD}), which computes the minimum pairwise distance for each scene sample, as ways to measure general diversity as proposed by \cite{yuan2019diverse,yuan2020dlow}.
+
+\cutequationup
+{\small
+\begin{align}
+    \text{meanPlanASD} &= \frac{1}{S} \sum^S_{i=1}\sum^S_{j \neq i} \ell_2(\tau_i, \tau_j)
+\end{align}
+}
+where $\tau_i = \tau(Y_i)$ is the corresponding planned contingent trajectory to the scene-level future $Y_i$.
+
+\cutequationup
+{\small
+\begin{align}
+    \text{meanSASD} &= \frac{1}{S} \sum^S_{i=1} \sum^S_{j \neq i} \ell_2(Y_i, Y_j) \\
+    \text{minSASD} &= \sum^S_{i=1} \min_{s \in 1...S} \ell_2(Y_i, Y_s)
+\end{align}
+}
+where $Y_i$ is the tensor of coordinates of the future trajectories in scene $i$, with dimensions $(N, S, T, 2)$.
+
+
+\cutsubsectionup
+\subsection{Baselines}
+
+All of these baselines share the shared perception backbone, object detection, and actor feature extraction models as described above. These baselines are divided into actor-independent models that either output explicit marginal likelihoods (i.e. MultiPath \cite{chai2019multipath}) or output sampled trajectories such as our CVAE\cite{sohn2015learning}, DPP \cite{yuan2019diverse} and DLow \cite{yuan2020dlow} models, and scene-consistent models that are autoregressive (ESP \cite{rhinehart2018r2p2}) or implicit variable models (ILVM \cite{casas2020implicit}).
+
+As detailed in \cite{casas2020implicit}, for MultiPath, we use their mixture of trajectories parameterization instead of our encoder-decoder architecture, to predict a gaussian for each waypoint.
+
+For the CVAE model, we replace the Encoder, Prior and Decoder SIMs with MLPs of similar dimension, but use the same variational inference parameterization.
+
+For the DPP model, we use the frozen Decoder from the CVAE model. Similarly to \cite{yuan2019diverse}, instead of predicting a $\mu$ and $\sigma$ vectors, we predict $S$ scenes samples of latent vectors using an MLP, where each scene sample consists of a 64-dimensional latent vector for each actor. We do this by predicting a $S * 64$-dimensional vector for each actor, and reshaping that into $S$ vectors of length $64$ per actor. Then, we decode each scene sample of latent vectors to get $S$ separate scene motion forecasts $Y$. We then apply the determinantal point process loss as described in \cite{yuan2019diverse}. To get the $x_i$ vectors, as referred to their work (not to be confused with the \ourmodel{} definition), we concatenate the trajectories in one scene over all the actors, their $(x, y)$ coordinates over time for each scene to get a $N * T * 2$-dimensional vector $x_i$ for each scene $i$, where $N$ is the number of actors and $T$ is the number of future timesteps predicted. To get the $z_i$ vectors, as referred to their work (not to be confused with the \ourmodel{} definition), we concatenate the per-actor vectors in each scene to get $N * 64$-dimensional vectors $z_i$ for each scene $i$. We use these vectors to compute the Diversity Loss as described in their paper.
+
+For the DLow model, we use the frozen Decoder from the CVAE model. Similarly to \cite{yuan2020dlow}, we predict $S$ scene samples of an $A$ and $B$ vector for each agent using an MLP. Unlike their paper, we output an $A$ vector representing the diagonal of the matrix, because the full matrix would not fit in memory given our high dimensionality. These $A$ and $B$ are essentially used in the same way as described in section 3.2 of our paper, except planning-based diversity and scenario probability scoring are not used.
+
+For our ESP model, we adapt it to our feature contexts and memory constraints as described in \cite{casas2020implicit}.
+
+For our ILVM baseline, we use exactly the formulation described in \cite{casas2020implicit} (where SIMs are used for the Encoder, Prior and Decoder), except we use a fixed standard gaussian distribution as our target encoder distribution instead leaving it unconstrained. The same is true for our CVAE model, and \ourmodel{}. This is because it allows our DPP, DLow and \ourmodel{} models to more easily learn to fit and map to the distribution of the latent space, making training much more tractable.

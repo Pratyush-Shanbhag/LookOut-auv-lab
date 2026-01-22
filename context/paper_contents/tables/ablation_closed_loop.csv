@@ -1,0 +1,5 @@
+Main results,Collision rate (%),Distance travelled per collision (m),Distance travelled per scenario (m),Jerk (m/s^3),Lat Acc (m/s^2),Acc (m/s^2),Mean Decel (m/s^2)
+Our without diverse sampler,9.15,709.60,64.90,4.40,0.381,0.767,0.524
+Our without scoring,,,,,,,
+Ours without contingency,,,,,,,
+Ours,7.93,790.37,62.65,4.69,0.371,0.786,0.534

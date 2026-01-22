@@ -1,0 +1,89 @@
+# Model architecture configuration
+
+backbone:
+  # LiDAR branch
+  lidar_channels: [32, 64, 128, 256]
+  lidar_strides: [1, 2, 2, 2]
+  lidar_layers_per_block: [2, 2, 3, 6]
+  
+  # Radar branch (replaces HD Map branch)
+  radar_channels: [16, 32, 64, 128]
+  radar_strides: [1, 2, 2, 2]
+  radar_layers_per_block: [2, 2, 3, 3]
+  
+  # Fusion header
+  fusion_channels: 256
+  fusion_layers: 4
+  
+  # Normalization
+  use_groupnorm: true
+  groupnorm_groups: 32
+
+detection:
+  num_anchors: 9
+  anchor_scales: [1.0, 1.5, 2.0]
+  anchor_ratios: [0.5, 1.0, 2.0]
+  num_classes: 1  # Single class: vessel
+  
+  # Post-processing
+  nms_iou_threshold: 0.1
+  confidence_threshold: 0.5  # Will be tuned based on max F1
+  
+  # Loss weights
+  cls_loss_weight: 1.0
+  reg_loss_weight: 1.0
+  use_focal_loss: false
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+
+actor_cnn:
+  roi_size: [7, 7]  # Output size after RoI align
+  roi_span:  # Physical span in meters [back, front, left, right]
+    back: 10.0
+    front: 70.0
+    left: 40.0
+    right: 40.0
+  
+  # Actor CNN layers
+  conv_channels: [256, 256, 256]
+  output_dim: 256
+  
+  # Global features
+  global_feature_dim: 3  # [x, y, heading]
+  
+  # Final actor representation
+  actor_feature_dim: 259  # 256 (local) + 3 (global)
+
+cvae:
+  # Latent space
+  latent_dim: 32
+  
+  # Encoder (q_φ(Z|X, Y))
+  encoder_layers: 3
+  encoder_hidden_dim: 256
+  
+  # Decoder (f_θ(X, Z))
+  decoder_layers: 4
+  decoder_hidden_dim: 256
+  
+  # Loss
+  beta: 0.1  # KL weight
+  reconstruction_loss: "huber"  # or "l2"
+  huber_delta: 1.0
+
+diverse_sampler:
+  k_samples: 3
+  
+  # Latent space (same as CVAE)
+  latent_dim: 32
+  
+  # GNN architecture (for means and variances)
+  gnn_layers: 3
+  gnn_hidden_dim: 64
+  
+  # Loss weights
+  beta: 0.1  # KL weight
+  reconstruction_weight: 0.02
+  diversity_weight: 10.0
+  diversity_sigma: 10000.0
+
